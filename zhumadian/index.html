@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>驻马店套贷网全图 · 吃瓜空间卷宗 №005 展开版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#14110c;
+        --bg2:#1b1712;
+        --panel:#201b14;
+        --panel2:#262019;
+        --line:#3d3425;
+        --line-soft:#2e2718;
+        --ink:#ece3d0;
+        --ink-dim:#b3a78d;
+        --ink-faint:#847a63;
+        --amber:#d9a441;
+        --red:#d9553f;
+        --stamp:#c0392b;
+        --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+        --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+        --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:var(--sans);font-size:16px;line-height:1.75;
+        background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(217,164,65,.07),transparent);
+      }
+      .wrap{max-width:1020px;margin:0 auto;padding:0 18px 64px;}
+      a{color:var(--amber);}
+      ::selection{background:rgba(217,164,65,.35);}
+
+      /* ---------- header ---------- */
+      header{padding:38px 0 8px;border-bottom:3px double var(--line);}
+      .case-no{
+        font-family:var(--mono);font-size:13px;letter-spacing:.18em;color:var(--amber);
+        display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+      }
+      .case-no::after{content:"";flex:1;height:1px;background:var(--line);min-width:40px;}
+      .stamp{
+        display:inline-block;border:2px solid var(--stamp);color:#e0684f;
+        font-family:var(--serif);font-weight:700;font-size:12px;letter-spacing:.3em;
+        padding:2px 10px 2px 13px;border-radius:3px;transform:rotate(-3deg);
+      }
+      h1{
+        font-family:var(--serif);font-weight:900;font-size:clamp(30px,6.4vw,52px);
+        line-height:1.25;margin:18px 0 10px;letter-spacing:.02em;
+      }
+      h1 .hl{color:var(--amber);}
+      .lede{color:var(--ink-dim);font-size:16.5px;max-width:46em;margin:0 0 6px;}
+      .lede b{color:var(--ink);}
+      .meta-line{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);margin-top:10px;}
+
+      .keynums{
+        display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px;
+      }
+      .kn{
+        background:var(--panel);border:1px solid var(--line-soft);border-top:3px solid var(--amber);
+        padding:14px 14px 10px;border-radius:4px;
+      }
+      .kn .n{font-family:var(--serif);font-weight:900;font-size:clamp(21px,4.4vw,32px);line-height:1.15;color:var(--ink);}
+      .kn .n small{font-size:.55em;color:var(--amber);font-weight:700;}
+      .kn .t{font-size:12.5px;color:var(--ink-dim);margin-top:4px;line-height:1.5;}
+      @media (max-width:640px){.keynums{grid-template-columns:repeat(2,1fr);}}
+
+      /* ---------- tier tags ---------- */
+      .tag{
+        display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
+        padding:0 7px;line-height:1.9;border-radius:3px;vertical-align:2px;white-space:nowrap;
+        border:1px solid;
+      }
+      .t-court{color:#f0927f;border-color:#7a3226;background:rgba(217,85,63,.12);}
+      .t-reg{color:#eda855;border-color:#7d5518;background:rgba(224,138,46,.12);}
+      .t-biz{color:#7fc3d9;border-color:#2f5d6e;background:rgba(79,157,184,.12);}
+      .t-news{color:#c9bda0;border-color:#5c5340;background:rgba(154,145,127,.14);}
+      .t-src{color:#c3a6e8;border-color:#5d478a;background:rgba(155,126,200,.13);}
+      .t-own{color:#9ccc7a;border-color:#4c7038;background:rgba(106,168,79,.13);}
+      .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+
+      .legend{
+        margin:20px 0 0;padding:14px 16px;background:var(--bg2);
+        border:1px dashed var(--line);border-radius:4px;font-size:13px;color:var(--ink-dim);
+      }
+      .legend b{color:var(--ink);font-family:var(--serif);}
+      .legend .tagrow{margin-top:6px;}
+      .legend p{margin:6px 0 0;}
+
+      /* ---------- nav ---------- */
+      nav.toc{
+        display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 4px;position:sticky;top:0;z-index:5;
+        background:linear-gradient(var(--bg) 82%,transparent);padding:10px 0 14px;
+      }
+      nav.toc a{
+        text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;
+        padding:7px 16px;font-size:14px;background:var(--panel);min-height:36px;display:inline-flex;align-items:center;
+      }
+      nav.toc a:hover{border-color:var(--amber);color:var(--amber);}
+      nav.toc a .no{font-family:var(--mono);color:var(--amber);margin-right:7px;font-size:12px;}
+
+      /* ---------- sections ---------- */
+      section{margin-top:52px;}
+      .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px;}
+      .sec-head .no{font-family:var(--mono);color:var(--amber);font-size:15px;letter-spacing:.1em;}
+      .sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(23px,4.6vw,32px);margin:0;}
+      .sec-head .sub{color:var(--ink-faint);font-size:13.5px;margin-left:auto;text-align:right;}
+      @media (max-width:640px){.sec-head .sub{display:none;}}
+      .sec-intro{color:var(--ink-dim);max-width:48em;margin:0 0 20px;}
+      .sec-intro b{color:var(--ink);}
+
+      /* ---------- network ---------- */
+      .hub{
+        background:linear-gradient(160deg,var(--panel2),var(--panel));
+        border:1px solid var(--amber);border-radius:6px;padding:20px 22px;position:relative;
+        box-shadow:0 0 0 4px rgba(217,164,65,.06);
+      }
+      .hub .role{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--amber);}
+      .hub h3{font-family:var(--serif);font-weight:900;font-size:27px;margin:4px 0 6px;}
+      .hub p{margin:0;color:var(--ink-dim);}
+      .hub p b{color:var(--ink);}
+      .spine{width:2px;height:30px;background:linear-gradient(var(--amber),var(--line));margin:0 auto;}
+      .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+      @media (max-width:820px){.branches{grid-template-columns:1fr;}}
+      .branch{border:1px solid var(--line-soft);border-radius:6px;padding:14px;background:var(--bg2);}
+      .branch>h4{
+        font-family:var(--serif);font-size:15.5px;margin:0 0 4px;color:var(--amber);letter-spacing:.06em;
+      }
+      .branch>.bnote{font-size:12.5px;color:var(--ink-faint);margin:0 0 10px;}
+
+      details.person{
+        background:var(--panel);border:1px solid var(--line-soft);border-radius:5px;margin-top:10px;overflow:hidden;
+      }
+      details.person[open]{border-color:var(--line);}
+      details.person summary{
+        cursor:pointer;list-style:none;padding:12px 14px;min-height:48px;
+        display:flex;flex-direction:column;gap:2px;position:relative;
+      }
+      details.person summary::-webkit-details-marker{display:none;}
+      details.person summary::after{
+        content:"展开";position:absolute;right:12px;top:14px;font-size:11.5px;color:var(--amber);
+        border:1px solid var(--line);border-radius:99px;padding:1px 9px;line-height:1.8;
+      }
+      details.person[open ] summary::after{content:"收起";}
+      details.person summary .nm{font-family:var(--serif);font-weight:700;font-size:17.5px;padding-right:56px;}
+      details.person summary .nm .alias{color:var(--red);font-size:14px;}
+      details.person summary .rel{font-size:12.5px;color:var(--ink-dim);padding-right:56px;}
+      details.person .body{padding:2px 14px 14px;border-top:1px dashed var(--line-soft);}
+      details.person .body p{margin:9px 0 0;font-size:14.5px;color:var(--ink-dim);}
+      details.person .body p b,details.person .body li b{color:var(--ink);}
+      details.person .body ul{margin:8px 0 0;padding-left:1.25em;color:var(--ink-dim);font-size:14.5px;}
+      details.person .body li{margin-top:5px;}
+      .victim-note{font-size:13px;color:var(--ink-faint);margin-top:12px;}
+
+      /* ---------- companies ---------- */
+      .group-label{
+        font-family:var(--serif);font-weight:700;font-size:18px;margin:26px 0 4px;
+        display:flex;align-items:center;gap:10px;
+      }
+      .group-label::after{content:"";flex:1;height:1px;background:var(--line-soft);}
+      .group-label .cnt{font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.1em;}
+      .group-note{color:var(--ink-faint);font-size:13.5px;margin:0 0 14px;}
+      .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+      @media (max-width:820px){.cards{grid-template-columns:1fr;}}
+      .co{
+        background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;padding:18px 18px 14px;
+        display:flex;flex-direction:column;
+      }
+      .co.hot{border-color:#7a3226;background:linear-gradient(165deg,#28201a,var(--panel));}
+      .co .idx{font-family:var(--mono);font-size:11.5px;color:var(--amber);letter-spacing:.15em;}
+      .co h3{font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.45;margin:5px 0 10px;}
+      .co dl{margin:0;display:grid;grid-template-columns:64px 1fr;row-gap:5px;font-size:13.5px;}
+      .co dt{color:var(--ink-faint);font-family:var(--mono);font-size:12px;padding-top:2px;}
+      .co dd{margin:0;color:var(--ink-dim);}
+      .co dd b{color:var(--ink);}
+      .co .record{
+        margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-soft);
+        font-size:14px;color:var(--ink-dim);
+      }
+      .co .record b{color:var(--ink);}
+      .co .record .money{color:#f0927f;font-weight:700;}
+      .bid-none{
+        display:inline-block;margin-top:10px;font-size:12px;color:var(--ink-faint);
+        border:1px dashed var(--line);border-radius:3px;padding:1px 8px;font-family:var(--mono);
+      }
+      .total-note{
+        margin-top:18px;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--red);
+        border-radius:4px;padding:15px 18px;font-size:14.5px;color:var(--ink-dim);
+      }
+      .total-note b{color:var(--ink);}
+
+      /* ---------- money flow ---------- */
+      .flow{display:flex;flex-direction:column;gap:0;margin:6px 0 0;padding:0;list-style:none;counter-reset:fl;}
+      .fstep{
+        background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;padding:15px 18px;position:relative;
+      }
+      .fstep .fh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+      .fstep .fn{font-family:var(--mono);color:var(--bg);background:var(--amber);font-weight:700;font-size:12px;border-radius:3px;padding:0 7px;line-height:1.9;}
+      .fstep h3{font-family:var(--serif);font-size:18px;margin:0;}
+      .fstep p{margin:6px 0 0;color:var(--ink-dim);font-size:14.5px;}
+      .fstep p b{color:var(--ink);}
+      .fstep.break{border-color:#7a3226;background:linear-gradient(160deg,#2a1d16,var(--panel));}
+      .fstep.break .fn{background:var(--red);color:#fff;}
+      .farrow{align-self:center;color:var(--amber);font-size:19px;line-height:1;padding:5px 0;font-family:var(--mono);}
+      .outs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+      @media (max-width:640px){.outs{grid-template-columns:1fr;}}
+      .out{border:1px solid var(--line);border-radius:5px;padding:11px 13px;background:var(--bg2);}
+      .out .ot{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--amber);}
+      .out p{font-size:13.5px;margin:4px 0 0;}
+      .leverage{
+        margin-top:20px;background:var(--bg2);border:1px dashed var(--line);border-radius:6px;padding:16px 18px;
+      }
+      .leverage h3{font-family:var(--serif);margin:0 0 8px;font-size:17px;}
+      .leverage ul{margin:0;padding-left:1.3em;color:var(--ink-dim);font-size:14.5px;}
+      .leverage li{margin-top:5px;}
+      .leverage li b{color:var(--ink);}
+      .leverage .punch{margin-top:12px;font-family:var(--serif);font-size:16.5px;color:var(--ink);}
+      .leverage .punch .money{color:#f0927f;}
+
+      /* ---------- timeline ---------- */
+      .tl{position:relative;margin:8px 0 0;padding-left:26px;}
+      .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--amber),var(--line) 30%,var(--line) 75%,var(--red));}
+      .tl-item{position:relative;padding:0 0 20px;}
+      .tl-item::before{
+        content:"";position:absolute;left:-24px;top:9px;width:10px;height:10px;border-radius:50%;
+        background:var(--bg);border:2px solid var(--amber);
+      }
+      .tl-item.major::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(217,85,63,.18);}
+      .tl-item .yr{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:14.5px;letter-spacing:.05em;}
+      .tl-item.major .yr{color:#f0927f;}
+      .tl-item p{margin:2px 0 0;color:var(--ink-dim);font-size:14.5px;max-width:46em;}
+      .tl-item p b{color:var(--ink);}
+
+      /* ---------- pending / sources / footer ---------- */
+      .pending{background:var(--bg2);border:1px solid var(--line-soft);border-radius:6px;padding:16px 18px;}
+      .pending ul{margin:0;padding-left:1.3em;color:var(--ink-dim);font-size:14.5px;}
+      .pending li{margin-top:6px;}
+      .pending li b{color:var(--ink);}
+      .sources{font-size:13.5px;color:var(--ink-dim);}
+      .sources li{margin-top:7px;}
+      .sources a{word-break:break-all;}
+      footer{
+        margin-top:56px;border-top:3px double var(--line);padding-top:20px;
+        color:var(--ink-dim);font-size:14px;
+      }
+      footer .backlink{
+        background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;padding:15px 18px;
+      }
+      footer .backlink b{color:var(--ink);}
+      footer .fine{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-top:14px;line-height:1.9;}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="case-no">吃瓜空间 · 卷宗 №005 · 全图展开版 <span class="stamp">调查档案</span></div>
+        <h1>驻马店套贷网<span class="hl">全图</span></h1>
+        <p class="lede">一个上蔡商人，一位支行行长，一位已经落马判刑的市行董事长，<b>60 多家买来的空壳公司</b>，<b>28 名被推到台前的挂名法人</b>——这张网从 2013 年织到 2026 年，从河南驻马店 7 家农商行里贷出了<b>近 8 亿</b>。本页把人物、公司、资金流和十三年时间线一次摊开，每条事实标注证据层级。</p>
+        <div class="keynums">
+          <div class="kn"><div class="n">7.76<small> 亿元</small></div><div class="t">监管确认的存量贷款：公司 50 笔 72,140.9 万 + 个人 5 笔 5,470 万</div></div>
+          <div class="kn"><div class="n">60<small> 多家</small></div><div class="t">空壳公司：51 家用于贷款、其余作担保，真正有经营的仅两三家</div></div>
+          <div class="kn"><div class="n">28<small> 人</small></div><div class="t">挂名法人：员工与农民，被推到台前背下全部债务</div></div>
+          <div class="kn"><div class="n">5000<small> 万</small></div><div class="t">翟伟光自己名下的资产——撬动近 8 亿盘子的「本金」只剩这个数</div></div>
+        </div>
+        <div class="legend">
+          <b>证据层级说明</b>　本页每条关键事实后都带标签，先看标签再看内容：
+          <div class="tagrow">
+            <span class="tag t-court">判决认定</span><span style="font-size:12.5px">法院判决书认定（侯新文案为一审判决），最硬</span>
+            <span class="tag t-reg">监管文件</span><span style="font-size:12.5px">监管意见书 / 户籍记录</span>
+            <span class="tag t-biz">工商登记</span><span style="font-size:12.5px">企查查 / 爱企查登记信息</span>
+            <span class="tag t-news">调查报道</span><span style="font-size:12.5px">凤凰网《风暴眼》调查及所附单据</span>
+            <span class="tag t-src">知情人陈述</span><span style="font-size:12.5px">未经官方认定，谨慎看待</span>
+            <span class="tag t-own">本空间核查</span><span style="font-size:12.5px">本页整理时独立核对</span>
+          </div>
+          <p>同一件事在不同层级口径不一致的（如监管结论与报道定性），本页并列保留，不替读者抹平。</p>
+        </div>
+        <p class="meta-line">材料来源：凤凰网《风暴眼》调查（2026-12-17 发布）· 法院判决 · 驻马店金融监管分局信访处理意见书 · 工商登记与五站招标检索（2026-12-29 核查）</p>
+      </header>
+
+      <nav class="toc">
+        <a href="#people"><span class="no">壹</span>人物关系网</a>
+        <a href="#companies"><span class="no">贰</span>公司链条</a>
+        <a href="#money"><span class="no">叁</span>资金流</a>
+        <a href="#timeline"><span class="no">肆</span>时间线</a>
+        <a href="#pending"><span class="no">伍</span>待核实</a>
+      </nav>
+
+      <!-- ============ 一、人物关系网 ============ -->
+      <section id="people">
+        <div class="sec-head"><span class="no">壹</span><h2>人物关系网</h2><span class="sub">点开任意人物看详情 · 关系线均标层级</span></div>
+        <p class="sec-intro">整张网的枢纽只有一个人。往上，他连着市行董事长和支行行长；往下，他连着客户经理、司机和 28 个挂名法人；往对面，连着另一个用同源手法起家的开发商。<b>银行那一侧从上到下被打通，恰恰是这张网能藏十年的原因。</b></p>
+
+        <div class="hub">
+          <div class="role">枢纽 · 实际控制人</div>
+          <h3>翟伟光</h3>
+          <p>河南上蔡商人，驻马店市华亿实业有限公司老板，整张套贷网的实际控制人。60 多家公司的贷款最终都汇集到他手里调度，而<b>他自己名下仅约 5000 万元</b>——其余债务全部登记在挂名法人名下。<span class="tag t-news">调查报道</span></p>
+          <p style="font-size:13px;color:var(--ink-faint);margin-top:10px;">背景留痕：学历、2015 年接手 4S 店之前的经历、政治身份（党员 / 人大代表 / 政协委员）<b>均无公开记录</b>——公开留痕近乎为零，本身也是这张网的一个注脚。<span class="tag t-own">本空间核查</span></p>
+          <div class="tagrow"><span class="tag t-news">调查报道</span><span class="tag t-court">判决书中以「翟某光」出现</span></div>
+        </div>
+        <div class="spine"></div>
+
+        <div class="branches">
+          <div class="branch">
+            <h4>银行内线 · 从上到下</h4>
+            <p class="bnote">审批、评审、放款、续贷——每个关口都有人。</p>
+
+            <details class="person" open>
+              <summary><span class="nm">康磊 <span class="alias">／ 第二身份「曹恒景」</span></span><span class="rel">与翟：同居伴侣（被指）· 银行内部关口</span></summary>
+              <div class="body">
+                <p>驻马店农商行<b>开发区支行行长</b>，此前任市行<b>授信评审部负责人</b>（贷款材料上报的必经关口）、更早在泌阳农商行任职。</p>
+                <ul>
+                  <li>被指为翟伟光的<b>同居伴侣</b>：约 2013 年起在一起，未领证，育有一女，孩子户口上在其姐姐名下；联系用他人身份办的号码，出门从不同行。<span class="tag t-src">知情人陈述</span></li>
+                  <li>第二身份<b>「曹恒景」</b>直接嵌进借款企业的工商登记：华亿汽车股东（2013 年进、2014-11-20 退出）、信旭汽车与金地源贸易高管（2021-01 退出）。翟的公司财务每月为「曹恒景」信用卡还款，多的一个月 20 万。<span class="tag t-biz">工商登记</span> <span class="tag t-news">调查报道</span></li>
+                  <li>「曹恒景」户口经户籍部门确认系<b>重复户口，2021-01-14 注销</b>。<span class="tag t-reg">监管/户籍记录</span></li>
+                  <li>任职轨迹与放款轨迹重合：她在泌阳农商行时，永康汽车贷到 1200 万；她任授信评审部负责人时，金地源 2950 万「收购粮食」贷款放出。<span class="tag t-news">调查报道</span></li>
+                </ul>
+                <p class="victim-note">背景留痕：学历、年龄、党员身份<b>均无公开记录</b>；公开信息仅有上述两个职务（开发区支行行长、市行授信评审部负责人），连任职起止时间都没有——支行行长按惯例多为党员，但无凭据，本页不替她坐实。<span class="tag t-own">本空间核查</span></p>
+              </div>
+            </details>
+
+            <details class="person">
+              <summary><span class="nm">侯新文</span><span class="rel">与翟：牌桌 + 借贷 · 已被判决认定的那把伞</span></summary>
+              <div class="body">
+                <p>驻马店<b>市</b>农商行<b>原董事长</b>——农商行是股份制商业银行，董事长兼党委书记、法定代表人，是全行一把手，行长由董事会聘任。<b>2022 年 7 月被留置，后被刑事拘留；受贿罪 + 违法发放贷款罪一审合并执行 17 年、罚金 160 万元。</b><span class="tag t-court">判决认定</span></p>
+                <p><b>履历（农信系统内一路升迁）：</b>曾任驻马店市农信联社<b>党组书记</b>；<b>2016 年 11 月</b>任驻马店农商行<b>党委书记、董事长</b>，任内完成市县两级 <b>10 家农商行</b>组建；<b>2021 年 5 月</b>调河南省联社，先后任资产管理部总经理、党群部总经理。党委书记身份另有 2019 年《驻马店日报》其署名文章落款「党委书记、董事长」可证。<span class="tag t-news">判决书转述 + 媒体报道</span></p>
+                <ul>
+                  <li><b>受贿总额近 2300 万元</b>（其中 <b>1000 万元未遂</b>），大头是<b>购买总行大楼期间索贿</b>——翟某光那笔行贿只是这 2300 万里的一笔。<span class="tag t-court">判决认定</span></li>
+                  <li>判决认定：他将个人资金 <b>300 万元</b>多次借给信旭汽车使用，<b>月息 6%</b>，先后收受实控人翟某光现金 <b>148.8 万元</b>，其中超出同期该行个人贷款利率的 <b>120.993 万元被认定为行贿</b>。<span class="tag t-court">判决认定</span></li>
+                  <li>判决认定：他明知贷款违规，仍<b>安排、指使下属违反国家规定发放贷款</b>，在共同犯罪中起主要作用。<span class="tag t-court">判决认定</span></li>
+                  <li>翟某光在判决中的证言：「有了这个借贷关系后，贷款业务都很支持，续贷转贷都很顺利。」<span class="tag t-court">判决认定</span></li>
+                </ul>
+                <p class="victim-note">背景留痕：年龄为媒体据公开信息推算——约 1968 年出生（2025 年报道称其 56 岁）<span class="tag t-news">媒体推算</span>；<b>学历无公开记录</b>；纪委审查官宣与双开通报原文未查到，其落马过程目前只有判决书口径。<span class="tag t-own">本空间核查</span></p>
+              </div>
+            </details>
+
+            <details class="person">
+              <summary><span class="nm">客户经理层</span><span class="rel">与翟：执行层 · 均未点名</span></summary>
+              <div class="body">
+                <p>报道指多名客户经理深度参与造假与催签，通篇未点名：<span class="tag t-news">调查报道</span></p>
+                <ul>
+                  <li><b>指点改报表</b>：教员工调财务数字——「这个太高、那个太低，调到合适区间」。</li>
+                  <li><b>堵门逼签</b>：堵在房间里让挂名法人签字，甚至追到医院递空白材料。</li>
+                  <li><b>教规避追踪</b>：指点放款后资金「不能停留、跨行、多转几道，系统不容易追踪」。</li>
+                  <li><b>反向供血</b>：把贷款到期还不上的客户介绍给翟做过桥；季末为压不良率，半夜把人叫去签字当场放款 2500 万。</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="branch">
+            <h4>执行与挂名 · 被推到台前的人</h4>
+            <p class="bnote">签字的是他们，背债的也是他们——最后掀桌的还是他们。</p>
+
+            <details class="person">
+              <summary><span class="nm">康加印</span><span class="rel">康磊堂弟 · 司机兼操办人</span></summary>
+              <div class="body">
+                <p>康磊的堂弟，2019 年起给翟伟光、康磊二人当司机，是报道中证言最细的人：<span class="tag t-news">调查报道</span></p>
+                <ul>
+                  <li>证实二人约 2013 年起在一起、孩子户口安排、联系方式等细节。</li>
+                  <li><b>2020 年底找农民当法人，是康磊嘱托他去操办的</b>；他一人就接过二三十家公司。</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="person">
+              <summary><span class="nm">挂名法人群 · 28 人</span><span class="rel">员工 + 农民 · 债务最终落点</span></summary>
+              <div class="body">
+                <p>员工被要求挂名当法人，不从就别干；农民一年拿 1 万元补贴签字。以下人物除注明外均为化名：<span class="tag t-news">调查报道</span></p>
+                <ul>
+                  <li><b>王怡然</b>（化名）：华亿财务，名下挂 3–5 家公司、总贷款 1 亿出头。已收到<b>司法预拘留通知书</b>，银行账户被冻结。她和姐姐手里留有全套公司名单与账目统计——整网最关键的证据来源。</li>
+                  <li><b>王惠</b>（化名）：王怡然的姐姐，名下挂 4 家公司、任 20 多家企业小股东，仅连带担保签字就约 <b>1 亿元</b>。</li>
+                  <li><b>李霞</b>（化名）：20 岁入职的员工，名下担保约 1 亿；曾被康磊安排到偏僻处与一名不肯报身份的女子交接现金。如今已离婚、被列入失信。</li>
+                  <li><b>张丽一家</b>（化名）：农民挂名者，每年 1 万补贴签字，签字时根本不知道是贷款；事发后婆婆气病、田地荒芜，2025 年 3 月一家人在公司蹲守十来天无果。</li>
+                  <li><b>姚远</b>：王怡然的丈夫，曾到派出所户籍科核实「曹恒景」重复户口并录音；核实后一天内接到 <b>44 个威胁电话</b>。</li>
+                </ul>
+                <p class="victim-note">至少 6 名农民挂名者。盘子塌了之后，催收、起诉、冻结、预拘留通知全部落到这 28 人头上——集体报案、信访、找记者的也是他们。监管那份「50 笔 / 7.214 亿」的意见书，正是信访逼出来的答复。</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="branch">
+            <h4>资金对侧 · 赖卫东一系</h4>
+            <p class="bnote">手法同源、形态不同：那边有真开发，问题在套贷转借与行贿。</p>
+
+            <details class="person">
+              <summary><span class="nm">赖卫东</span><span class="rel">与翟：资金往来对侧 · 断裂点的引爆者</span></summary>
+              <div class="body">
+                <p>当地开发商：正阳利和实业法人 / 大股东，河南信赖地产登记股东 40%、且被<b>判决认定为实际控制人</b>；同时被判决认定为<b>驻马店悦达农产品市场开发有限公司的实际控制人</b>。<span class="tag t-biz">工商登记</span> <span class="tag t-court">判决认定</span></p>
+                <ul>
+                  <li><b>向李新中行贿 107 万元：</b>2012 年 5 月至 2015 年 10 月，<b>四次共 107 万元</b>——价值 <b>72 万元的茅台酒 + 15 万元丹尼斯购物卡 + 20 万元现金</b>，为信赖地产<b>万和人家安置项目</b>与<b>悦达农产品市场项目</b>谋取帮助。李新中因此于 2018 年一审获刑十年。<span class="tag t-court">判决认定</span></li>
+                  <li>2021 年 3 月，其拓新实业向翟伟光一侧借款 <b>5000 万元</b>，到期仍有 <b>3000 万未还</b>——这笔收不回的钱被报道称为压垮翟资金盘的最后一笔。<span class="tag t-news">调查报道</span></li>
+                  <li>其利和实业早在 2016 年就用过「以员工个人名义贷款、转借还息」的手法，与翟系同源（见公司链条第 7 家）。<span class="tag t-court">判决认定</span></li>
+                </ul>
+                <p class="victim-note">背景留痕：学历、年龄、政治身份均无公开记录，公开形象只有判决书里的行贿人一面。<span class="tag t-own">本空间核查</span></p>
+              </div>
+            </details>
+
+            <details class="person">
+              <summary><span class="nm">李新中</span><span class="rel">与赖：行贿受贿 · 已判 · 五人中简历最完整</span></summary>
+              <div class="body">
+                <p><b>1964 年 10 月生，河南固始人，1986 年 8 月参加工作，1988 年 12 月加入中国共产党，在职研究生学历。</b><span class="tag t-reg">官方简历 · 河南省纪委监委</span></p>
+                <p><b>履历：</b>市政府史志办编辑 → 市委办公室 → 市委组织部 → 汝南县副县长 → 驻马店市政府副秘书长 → <b>正阳县县长（2006–2012）</b> → <b>驻马店经济开发区党委书记、管委会主任（2012–2016）</b> → 市城乡一体化示范区党工委书记（副厅级）。<span class="tag t-reg">官方简历 · 河南省纪委监委</span></p>
+                <ul>
+                  <li><b>赖卫东向其行贿 107 万元：</b>2012 年 5 月至 2015 年 10 月，<b>四次共 107 万元</b>——价值 <b>72 万元的茅台酒 + 15 万元丹尼斯购物卡 + 20 万元现金</b>，为的是信赖地产的<b>万和人家安置项目</b>与<b>悦达农产品市场项目</b>。<span class="tag t-court">判决认定</span></li>
+                  <li>李新中<b>受贿总额 578 万余元</b>（其中收受的茅台酒折算 236 万余元），<b>2018 年一审获刑十年</b>。<span class="tag t-court">判决认定</span></li>
+                </ul>
+                <p>这条线说明：赖系拿政府安置项目靠的不是招标中标，而是行贿——招标平台上查无该项目的公告 / 中标记录。<span class="tag t-own">本空间核查</span></p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 二、公司链条 ============ -->
+      <section id="companies">
+        <div class="sec-head"><span class="no">贰</span><h2>公司链条</h2><span class="sub">8 家已点名公司 · 工商登记 + 涉案记录</span></div>
+        <p class="sec-intro">翟伟光本人只在两家公司露名，其余借款主体的登记法人全是他人挂名。看这些卡片要注意三个信号：<b>注册资本与借款额的悬殊、注册地址的随意、经营范围与真实业务的错位</b>。八家公司在千里马、中国政府采购网、河南省政府采购网、招标网、驻马店市公共资源交易中心五站检索，<b>全部查无投标 / 中标记录</b>——这条链的钱只走银行信贷和民间过桥，不走公开采购。<span class="tag t-own">本空间核查</span></p>
+
+        <div class="group-label">翟系 <span class="cnt">ZHAI SIDE · 5 家</span></div>
+        <p class="group-note">核心主体 + 汽车系 + 贸易系。凤凰网明确定性：信旭汽车、金地源贸易为「翟伟光实控的空壳公司」。</p>
+        <div class="cards">
+
+          <article class="co">
+            <div class="idx">翟系 · 01 / 核心主体</div>
+            <h3>驻马店市华亿实业有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2014-12-16</dd>
+              <dt>注册资本</dt><dd><b>500 万元</b></dd>
+              <dt>法人股东</dt><dd><b>翟伟光</b>（自然人独资，法定代表人）</dd>
+              <dt>注册地址</dt><dd>驻马店市金山路与开源大道交叉口</dd>
+              <dt>经营范围</dt><dd>农作物栽培服务、汽车新车销售、建筑装饰材料、五金批发、农副产品销售、计算机软硬件及外围设备制造、软件开发、广告设计代理制作发布、住房与非居住房地产租赁——农业、汽车、建材、IT、广告、租赁无所不包，正对应「银行扶持哪类就买哪类壳」</dd>
+            </dl>
+            <div class="record">整个网络的核心主体与资金调度中枢；<b>2022 年 8 月起连员工工资都发不出</b>，盘子自此实际停转。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-news">调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+
+          <article class="co">
+            <div class="idx">翟系 · 02 / 汽车系 · 4S 店主体</div>
+            <h3>驻马店市华亿汽车销售有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2013-06-24</dd>
+              <dt>注册资本</dt><dd><b>1500 万元</b></dd>
+              <dt>法人股东</dt><dd>现法定代表人、唯一股东 <b>刘亚涛</b>；创始投资人翟伟光成立数月后退出，<b>曹恒景</b>新进、于 2014-11-20 退出</dd>
+              <dt>经营范围</dt><dd>仅「品牌汽车销售」一项，范围极窄</dd>
+            </dl>
+            <div class="record">财务王怡然 2013 年入职的正是这家 4S 店。2015 年 5 月翟伟光接手后业务重心转离卖车，<b>该店办公场所被多家空壳公司轮流挂牌、配合银行拍照核验</b>。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-news">调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+
+          <article class="co hot">
+            <div class="idx">翟系 · 03 / 汽车系 · 侯新文案载体</div>
+            <h3>河南信旭汽车销售服务有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2018-05-06</dd>
+              <dt>注册资本</dt><dd><b>1000 万元</b></dd>
+              <dt>法人股东</dt><dd>现法定代表人、唯一股东陈果果（挂名）；<b>曹恒景曾任高管，2021 年 1 月退出</b>；实际控制人翟伟光——报道与侯新文案判决书均如此认定</dd>
+              <dt>注册地址</dt><dd><b>河南自贸试验区郑州片区（郑东）东风南路绿地之窗云峰座 509 号</b>——注册地在郑州，与驻马店的实际经营地分离</dd>
+              <dt>经营范围</dt><dd>汽车、汽配、二手车、润滑油、汽车用品销售；汽车租赁；汽车信息咨询；展览展示</dd>
+            </dl>
+            <div class="record">侯新文案的载体公司：董事长 300 万、月息 6% 的借贷就发生在这家公司，<span class="money">120.993 万超额利息被判决认定为行贿</span>。现为被告涉 <b>7 起司法案件、涉案金额 7764 万元</b>。2021-04-07，拓新实业分三笔还款 1500 万元，收款方正是信旭——翟系与赖系之间唯一一笔有单据的资金接口。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-court">判决认定</span><span class="tag t-news">调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+
+          <article class="co hot">
+            <div class="idx">翟系 · 04 / 贸易系</div>
+            <h3>驻马店市开发区金地源贸易有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2014-05-15</dd>
+              <dt>注册资本</dt><dd><b>仅 200 万元</b></dd>
+              <dt>法人股东</dt><dd>法定代表人 <b>翟伟光</b>，持股 95%（另一名 5% 股东未在公开摘要披露）；曹恒景曾任高管，2021 年 1 月退出</dd>
+              <dt>经营范围</dt><dd>日用百货、五金交电、办公用品、服装鞋帽、农副产品销售——纯贸易批发零售，无仓储、加工项目</dd>
+            </dl>
+            <div class="record">2019-02-03 以<b>「收购粮食」</b>名义从驻马店农商行产业集聚区支行借款 <span class="money">2950 万元</span>，期限三年，<b>取款人签名为翟伟光，到期仅偿还利息</b>。200 万注册资本借 2950 万「收购粮食」；放款时康磊正任市行授信评审部负责人。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-news">借据 / 调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+
+          <article class="co">
+            <div class="idx">翟系 · 05 / 汽车系 · 泌阳线</div>
+            <h3>泌阳县永康汽车销售有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2011-06-01</dd>
+              <dt>注册资本</dt><dd><b>1000 万元</b></dd>
+              <dt>法人股东</dt><dd>法定代表人盛俊成（股东构成未在公开渠道查到）</dd>
+              <dt>经营范围</dt><dd>汽车销售、汽车租赁</dd>
+            </dl>
+            <div class="record">2017 年从泌阳农商行贷款 <span class="money">1200 万元</span>——<b>康磊当时正在泌阳农商行任职</b>。2018 年 8 月本息结清，同年 12 月再借 1800 万，到期归还后再贷 1800 万，此后开始逾期。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-news">调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+        </div>
+
+        <div class="group-label">赖系 <span class="cnt">LAI SIDE · 3 家</span></div>
+        <p class="group-note">与翟系的接口只有一笔有单据的资金往来（拓新 → 信旭 1500 万还款）。赖系有真实地产开发，问题不在空壳，在套贷转借与行贿。胡根柱、胡来柱是两家公司之间的交叉点，凤凰网定性为「同一套人马」。</p>
+        <div class="cards">
+
+          <article class="co hot">
+            <div class="idx">赖系 · 06 / 断裂点</div>
+            <h3>驻马店拓新实业有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2017-02-20</dd>
+              <dt>注册资本</dt><dd><b>1000 万元</b></dd>
+              <dt>法人股东</dt><dd>法定代表人胡来柱（持股 60%）、赵大山（持股 40%）</dd>
+              <dt>注册地址</dt><dd>靖宇路与体育场路交叉口西班牙小镇 29 号楼 3 单元 2110 室——<b>住宅小区单元房</b></dd>
+              <dt>经营范围</dt><dd>日用百货、五金交电、建材销售；建筑装饰装修工程；房屋建筑工程；园林绿化工程——范围里全是工程，却无任何中标记录</dd>
+            </dl>
+            <div class="record">2021-03-09 向翟伟光一侧借款 <span class="money">5000 万元</span>，2021-04-08 到期仍有 <span class="money">3000 万未还</span>（签字保证人是赖卫东的财务）；到期前一天分三笔还款 1500 万至信旭汽车。<b>这笔收不回的钱，就是全网资金链的断裂点。</b></div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-news">催收通知 / 调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+
+          <article class="co">
+            <div class="idx">赖系 · 07 / 同源手法 · 有真实开发</div>
+            <h3>正阳利和实业有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2012-06-18</dd>
+              <dt>注册资本</dt><dd><b>1 亿元</b></dd>
+              <dt>法人股东</dt><dd><b>赖卫东</b>（法定代表人、执行董事）60%、胡根柱 40%</dd>
+              <dt>经营范围</dt><dd>房地产开发经营、农产品市场开发与经营、建材销售、餐饮管理咨询</dd>
+            </dl>
+            <div class="record">确有真实开发业务（正阳「花生城」项目，曾因拖欠工程款 12 万以房抵债涉诉）。但判决书查明：<b>2016 年 9 月，利和以其会计贺旭辉个人名义从正阳农商银行贷款 900 万元</b>，其中 206.92 万元经受托支付替德裕量贩偿还贷款利息，约定月息 2%——赖系早在 2016 年就用着与翟系一模一样的「员工名义贷款 + 转借还息」手法。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-court">判决认定</span></div>
+            <span class="bid-none">招投标：五站查无记录</span>
+          </article>
+
+          <article class="co">
+            <div class="idx">赖系 · 08 / 登记与实控不一致</div>
+            <h3>河南信赖房地产开发集团有限公司</h3>
+            <dl>
+              <dt>成立</dt><dd>2005-08-09</dd>
+              <dt>注册资本</dt><dd><b>5000 万元</b></dd>
+              <dt>法人股东</dt><dd>法定代表人吴新良；登记股东吴新良 60%、赖卫东 40%——但李新中受贿案判决书认定<b>赖卫东是该公司实际控制人</b>，登记股权与实控认定不一致</dd>
+              <dt>经营范围</dt><dd>仅「房地产开发（凭资质证经营）」</dd>
+            </dl>
+            <div class="record">开发的<b>正阳县万和人家安置项目</b>属政府安置工程，但获取靠向李新中行贿——2012–2015 年赖卫东四次行贿共 <span class="money">107 万元</span>（72 万茅台酒 + 15 万购物卡 + 20 万现金，含悦达农产品市场项目，判决认定），招标平台无对应公告。另有联通驻马店分公司诉其拆迁安置补偿合同纠纷一案（2022 年判决）。报道称赖卫东本人及信赖地产「大批量失信、限高、被多家银行起诉」——此点未逐条核到案号，见「待核实」。</div>
+            <div class="tagrow"><span class="tag t-biz">工商登记</span><span class="tag t-court">判决认定</span><span class="tag t-news">调查报道</span></div>
+            <span class="bid-none">招投标：五站查无记录（万和人家无公告）</span>
+          </article>
+        </div>
+
+        <div class="total-note">
+          <b>总注：</b>员工统计口径——翟伟光控制的 60 多家借款 / 担保公司中，<b>51 家用于贷款、其余作担保，真正有实际经营的仅两三家</b>，完整名单未公开。监管口径——驻马店金融监管分局意见书确认关联公司存量贷款 50 笔、72,140.9 万元，其中 <b>8 家公司涉 1.5 亿元贷款「未提供任何经营材料」</b>；但监管同时称「暂未发现利用空壳公司套取贷款」，仅承认 55 笔贷款贷前调查不尽职、贷后管理不到位。<b>报道定性与监管结论之间的温差，本页如实并列。</b>
+          <div class="tagrow"><span class="tag t-reg">监管文件</span><span class="tag t-news">调查报道</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 三、资金流 ============ -->
+      <section id="money">
+        <div class="sec-head"><span class="no">叁</span><h2>资金流</h2><span class="sub">钱从哪来 · 怎么转 · 断在哪</span></div>
+        <p class="sec-intro">这台机器的本质：<b>用几乎为零的成本造出「能贷款的主体」，把银行的钱汇集起来靠高频过桥周转吃利差，再用新贷续旧贷维持账面正常。</b>它不是纯庞氏——过桥收入是真的；但债务存量涨得比收入快，两个轮子停一个就塌。</p>
+
+        <ol class="flow">
+          <li class="fstep">
+            <div class="fh"><span class="fn">STEP 1</span><h3>源头：7 家农商行</h3></div>
+            <p>驻马店、新蔡、正阳、确山、西平、泌阳、遂平 <b>7 家农商行</b>。市行董事长安排指使放款、支行行长卡着授信评审、客户经理在执行层配合——审批链的每个关口都被打通。</p>
+            <div class="tagrow"><span class="tag t-court">判决认定</span><span class="tag t-news">调查报道</span></div>
+          </li>
+          <div class="farrow">↓</div>
+          <li class="fstep">
+            <div class="fh"><span class="fn">STEP 2</span><h3>借款主体：买来的现成壳</h3></div>
+            <p>壳不是新注册的，而是从中介手里<b>买注册满两年、有纳税记录的现成公司</b>，再按银行当期扶持政策挑类型（商贸、农产品……），贷款用途照着填（「购买电动车电池」「收购粮食」）。配上互签的假购销合同、壳账户间互转做出的<b>假流水</b>、客户经理指点调过的<b>假报表</b>，以及 60 多家壳之间的<b>交叉互保</b>，一家空壳就能贷出两三千万。</p>
+            <div class="tagrow"><span class="tag t-news">调查报道</span><span class="tag t-reg">监管文件</span></div>
+          </li>
+          <div class="farrow">↓</div>
+          <li class="fstep">
+            <div class="fh"><span class="fn">STEP 3</span><h3>归集：跨行多转，汇入翟伟光</h3></div>
+            <p>放款后按客户经理教的方法操作：<b>资金不在账户停留、跨行、多转几道</b>，让系统不易追踪，最终汇集到翟伟光手里统一调度。挂名法人只负责签字，对资金去向并不知情。</p>
+            <div class="tagrow"><span class="tag t-news">调查报道</span></div>
+          </li>
+          <div class="farrow">↓</div>
+          <li class="fstep">
+            <div class="fh"><span class="fn">STEP 4</span><h3>三个去向</h3></div>
+            <div class="outs">
+              <div class="out"><div class="ot">① 高息过桥放贷</div><p>月息 2–4.5 分，一笔只出去几天。客户多由<b>银行自己介绍</b>：翟出钱帮客户还旧贷，客户贷出新款再还翟，<b>钱结清当场把合同撕掉</b>。同一笔钱一年转很多圈，每圈吃 2% 上下——赚的是周转，不是利差。2018–2019 需求最旺时，周转收益能盖住近 8 亿存量贷款的利息还有富余。</p></div>
+              <div class="out"><div class="ot">② 还旧贷利息</div><p>借入成本是政策扶持类贷款年化约 4–6%，存量近 8 亿意味着一年几千万利息。用新贷还旧息、到期签字展期，账面上就一直是「正常类贷款」，窟窿不用被任何人认领。</p></div>
+              <div class="out"><div class="ot">③ 投向地产长钱</div><p>少数资金投进地产这类回收慢的长钱——其中最大一笔就是借给赖卫东一侧的 <b>5000 万</b>。短钱（过桥）养长钱（地产），期限错配是这台机器最脆弱的地方。</p></div>
+            </div>
+            <div class="tagrow"><span class="tag t-news">调查报道</span></div>
+          </li>
+          <div class="farrow">↓</div>
+          <li class="fstep break">
+            <div class="fh"><span class="fn">断裂</span><h3>2021：两个轮子先后停转</h3></div>
+            <p>2021 年 3 月拓新实业 5000 万到期、3000 万收不回，<b>本金轮断</b>；疫情后信贷收紧、过桥客户消失，<b>收入轮断</b>。利息照滚、续贷续不出「正常」的假象，2022 年 8 月华亿实业停发工资，逾期一笔笔冒出水面。</p>
+            <div class="tagrow"><span class="tag t-news">调查报道</span></div>
+          </li>
+          <div class="farrow">↓</div>
+          <li class="fstep break">
+            <div class="fh"><span class="fn">清算</span><h3>2024 起：换东家清收，债务落到挂名法人头上</h3></div>
+            <p>2024 年河南中小银行改革化险，驻马店十家农商行纳入省级农商银行筹备，省一级的清收队伍下来查账压不良——这批人不在本地关系网里。监管确认关联贷款 <b>50 笔 72,140.9 万元 + 个人贷款 5 笔 5,470 万元，合计约 7.76 亿</b>逾期；而债务的登记主体是 28 名挂名法人，催收、起诉、账户冻结、司法预拘留通知，全部落在他们头上。</p>
+            <div class="tagrow"><span class="tag t-reg">监管文件</span><span class="tag t-news">调查报道</span></div>
+          </li>
+        </ol>
+
+        <div class="leverage">
+          <h3>撬动机制：小钱是怎么撬动大钱的</h3>
+          <ul>
+            <li><b>壳是买的</b>——一家壳的成本只有中介费，远比自己养一家有经营的公司便宜。</li>
+            <li><b>法人是白嫖的</b>——员工不挂名就开除，农民一年补贴 1 万；一个能贷几千万的主体，「股本」成本一年一万块。</li>
+            <li><b>担保是自己保自己</b>——60 多家壳交叉互保，银行要的增信是纸面闭环，不需要任何真实资产。</li>
+            <li><b>流水是转出来的</b>——壳账户间互转 + 互签假合同做出经营流水；连水电费票据都拿不出时，华亿自己开一张代交收据、两边盖章了事。</li>
+          </ul>
+          <p class="punch">四样齐了，一家空壳能贷出两三千万。所谓本金，不过是这台机器转了十年剩下的 <span class="money">5000 万</span>。</p>
+          <div class="tagrow"><span class="tag t-news">调查报道</span><span class="tag t-reg">监管文件</span></div>
+        </div>
+
+        <div class="leverage">
+          <h3>定性：这是洗钱吗？</h3>
+          <ul>
+            <li>严格按法律定性，<b>不是典型洗钱</b>。资金「跨行多转、规避追踪、合同撕毁」这一步长得像洗钱的「分层」手法，但洗钱罪要挂在上游犯罪所得上。</li>
+            <li>按报道事实对应的三项是：<b>骗取贷款</b>（假流水、假报表、假用途）、<b>高利转贷</b>（把信贷资金转手高息放出，刑法第 175 条的典型形态）、<b>行贿受贿</b>（侯新文一侧已判决认定）。</li>
+            <li>提醒：截至本页核查，<b>翟伟光本人尚未见被通报立案起诉</b>，以上是按报道事实所作的法律分析，不是已生效的定罪。</li>
+          </ul>
+          <div class="tagrow"><span class="tag t-news">调查报道（含律师分析）</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 四、时间线 ============ -->
+      <section id="timeline">
+        <div class="sec-head"><span class="no">肆</span><h2>时间线</h2><span class="sub">2013 – 2026 · 十三年</span></div>
+        <p class="sec-intro">这张网不是一夜织成的：2013 年关系与壳同时起步，2017–2021 年是放款高峰，2022 年最大的伞先倒，2024 年换东家清收，2026 年底才被一篇调查报道完整揭开。</p>
+        <div class="tl">
+          <div class="tl-item"><span class="yr">2012-05 – 2015-10</span><p>赖卫东<b>四次向时任正阳县县长、后任开发区党委书记的李新中行贿共 107 万元</b>（72 万茅台酒 + 15 万购物卡 + 20 万现金），为万和人家安置项目与悦达农产品市场项目——对侧的行贿线比翟这张网起步还早。<span class="tag t-court">判决认定</span></p></div>
+          <div class="tl-item"><span class="yr">2013</span><p>康磊与翟伟光在一起（知情人陈述）；华亿汽车销售成立，<b>曹恒景进入</b>。<span class="tag t-src">知情人陈述</span> <span class="tag t-biz">工商登记</span></p></div>
+          <div class="tl-item"><span class="yr">2014</span><p>华亿实业、金地源贸易相继成立；曹恒景退出华亿汽车（2014-11-20）。<span class="tag t-biz">工商登记</span></p></div>
+          <div class="tl-item"><span class="yr">2015-05</span><p>翟伟光接手驻马店 4S 店，业务重心转离卖车，<b>开始让员工挂名当法人</b>。<span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item"><span class="yr">2016-09</span><p>赖系利和实业以会计贺旭辉个人名义从正阳农商行贷款 900 万转借还息——同源手法在对侧早已运行。<span class="tag t-court">判决认定</span></p></div>
+          <div class="tl-item"><span class="yr">2016-11</span><p><b>侯新文任驻马店农商行党委书记、董事长</b>（此前任市农信联社党组书记），任内完成市县两级 10 家农商行组建；2021-05 调河南省联社资产管理部总经理，后任党群部总经理。<span class="tag t-news">判决书转述 + 媒体报道</span></p></div>
+          <div class="tl-item"><span class="yr">2017</span><p>永康汽车从泌阳农商行贷到 <b>1200 万</b>，康磊时任该行。<span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item"><span class="yr">2018</span><p>信旭汽车成立；永康汽车 1800 万两轮借贷滚动。同年，<b>李新中受贿案一审获刑十年</b>（受贿总额 578 万余元，含赖卫东行贿的 107 万）。<span class="tag t-biz">工商登记</span> <span class="tag t-news">调查报道</span> <span class="tag t-court">判决认定</span></p></div>
+          <div class="tl-item"><span class="yr">2019-02</span><p>金地源以「收购粮食」借款 <b>2950 万</b>，康磊时任市行授信评审部负责人；同年康加印入职当司机。<span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item"><span class="yr">2020-04 – 2021-09</span><p>侯新文将个人 300 万借给信旭汽车、月息 6%，收息 148.8 万（后被判决认定）；2020 年底，康磊嘱托康加印<b>找农民当法人</b>。<span class="tag t-court">判决认定</span> <span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item major"><span class="yr">2021-01 / 03</span><p>曹恒景户口注销（01-14），并从信旭、金地源退出；3 月拓新实业借 5000 万、3000 万未还——<b>资金链断裂</b>。<span class="tag t-reg">监管/户籍记录</span> <span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item major"><span class="yr">2022-07 / 08</span><p><b>侯新文被留置</b>（后被刑事拘留，一审获刑 17 年、罚金 160 万；判决认定其<b>受贿近 2300 万元、其中 1000 万元未遂</b>，大头为购买总行大楼期间索贿）；8 月华亿实业停发工资，盘子实际停转。<span class="tag t-court">判决认定</span> <span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item major"><span class="yr">2024</span><p>河南中小银行改革化险，驻马店十家农商行纳入省级农商银行筹备，<b>清收加压</b>，挂名法人集中被诉、账户被冻结。<span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item"><span class="yr">2025-03</span><p>农民挂名者张丽一家在公司蹲守十来天讨说法，无果。<span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item"><span class="yr">2026-04</span><p>王怡然到农商行清收部要求解卡——凤凰网调查的开篇一幕。<span class="tag t-news">调查报道</span></p></div>
+          <div class="tl-item major"><span class="yr">2026-12-17 / 21</span><p>凤凰网《风暴眼》调查发布；12-21 短视频版跟进传播——其属地标签「河北省」是发帖账号属地、案发地实为河南驻马店，英文字幕又把「5000 万」误译为 "Ten million"（应为 50 million）。<span class="tag t-own">本空间核查</span></p></div>
+        </div>
+      </section>
+
+      <!-- ============ 五、待核实 ============ -->
+      <section id="pending">
+        <div class="sec-head"><span class="no">伍</span><h2>待核实</h2><span class="sub">查不到的，如实留白</span></div>
+        <div class="pending">
+          <ul>
+            <li><b>翟伟光与康磊是否已被立案起诉</b>——截至 2026-12-29 核查，无公开信息；目前公开层面只有侯新文（<b>一审</b>获刑 17 年）、李新中两案已有法院判决。</li>
+            <li><b>60 多家公司完整名单未公开</b>——企查查显示翟伟光共任职 8 家企业，含驻马店市美盛商贸、星翰汽贸等本页清单外公司，未展开核查。</li>
+            <li><b>挂名法人的责任最终如何认定</b>——28 人的债务责任尚无司法定论；「只是挂名、不用还款」的承诺书是否有效，待个案判决。</li>
+            <li><b>信赖地产「大批量失信、限高」未逐条核到案号</b>——系凤凰网概括表述，本次核查未在公开渠道逐条核实。</li>
+            <li><b>信旭、华亿汽车的历史股东 / 高管细节</b>目前只有凤凰网引天眼查一个来源，企查查公开页不展示、未能二次核验；金地源另 5% 股东身份未披露；永康汽车股东构成与统一社会信用代码未查到。</li>
+            <li><b>涉事银行人员的处理</b>——客户经理层与各支行经办人是否被追责，无公开信息。</li>
+            <li><b>侯新文的学历与纪委通报</b>——学历无公开记录；纪委审查官宣与双开通报原文未查到，其落马过程目前只有判决书口径，年龄（约 1968 年生）系媒体据公开信息推算。康磊、翟伟光、赖卫东三人的学历等背景同样查无公开记录，详见各人物卡「背景留痕」。</li>
+          </ul>
+        </div>
+
+        <h3 style="font-family:var(--serif);font-size:18px;margin:30px 0 6px;">主要来源</h3>
+        <ul class="sources">
+          <li>凤凰网《风暴眼》调查原文：<a href="https://original.ifeng.com/c/8yvqcUWLGkA" target="_blank" rel="noopener">original.ifeng.com/c/8yvqcUWLGkA</a></li>
+          <li>侯新文案判决内容（新浪财经转判决书）：<a href="https://finance.sina.com.cn/stock/zqgd/2025-01-03/doc-inectaat4663963.shtml" target="_blank" rel="noopener">finance.sina.com.cn … doc-inectaat4663963</a></li>
+          <li>李新中受贿案（澎湃新闻转判决书）：<a href="https://thepaper.cn/newsDetail_forward_2697551" target="_blank" rel="noopener">thepaper.cn/newsDetail_forward_2697551</a></li>
+          <li>李新中官方简历：河南省纪委监委发布（1964 年生、固始人、1988 年入党、在职研究生学历及历任职务）；侯新文履历与年龄：判决书转述及媒体报道（学历无公开记录，纪委审查官宣与双开通报原文未查到，2026-12-29 核查）。</li>
+          <li>利和实业民间借贷案判决书（（2022）豫1724民初2196号，维基文库转录）：<a href="https://zh.wikisource.org/wiki/河南省正阳县人民法院（2022）豫1724民初2196号民事判决书" target="_blank" rel="noopener">zh.wikisource.org</a></li>
+          <li>工商登记：企查查 / 爱企查各公司公开页；招标检索：千里马、中国政府采购网、河南省政府采购网、招标网、驻马店市公共资源交易中心（2026-12-29 检索）。</li>
+        </ul>
+      </section>
+
+      <footer>
+        <div class="backlink"><b>回链：</b>本页是吃瓜空间卷宗 №005《驻马店翟伟光操纵28名员工挂名60多家空壳公司，从7家农商行贷出近8亿》的全图展开版，两边互链。</div>
+        <p class="fine">本页为公开报道与公开记录的整理，证据层级以各条标签为准；标注「知情人陈述」「调查报道」的内容未经司法认定，不构成对任何个人或机构的定罪结论。人物姓名除注明外，报道中王怡然、王惠、李霞、张丽均为化名。</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

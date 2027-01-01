@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>名山景区债务链全图</title>
+<style>
+  :root{
+    --bg:#f4f5f3; --surface:#ffffff; --surface2:#eceee9; --ink:#1a1e1a; --muted:#5c665c;
+    --line:#d8dcd4; --red:#a61c1c; --red-soft:#fbecec; --amber:#8a5a00; --amber-soft:#fdf3d7;
+    --green:#1d6b3c; --green-soft:#e6f3ea; --blue:#1e4a7a; --blue-soft:#e8eff7;
+    --chip:#eef0ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121512; --surface:#1b1f1b; --surface2:#232823; --ink:#e8eae6; --muted:#9aa79a;
+      --line:#333a33; --red:#e06a6a; --red-soft:#3a1f1f; --amber:#e0b45c; --amber-soft:#38301a;
+      --green:#6fc48c; --green-soft:#1e3325; --blue:#7aa8d8; --blue-soft:#1d2c3d;
+      --chip:#262b26;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+  h1,h2,h3{font-family:"Songti SC","STSong","SimSun",serif;line-height:1.3}
+  /* header */
+  header{padding:34px 0 8px}
+  .kicker{font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700}
+  h1{font-size:clamp(30px,6vw,46px);margin:8px 0 10px;font-weight:900}
+  .lede{font-size:17px;color:var(--muted);max-width:720px;margin:0}
+  .lede strong{color:var(--ink)}
+  .meta{margin-top:14px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 8px}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--red);padding:14px 14px 12px;border-radius:6px}
+  .stat .name{font-weight:800;font-size:15px}
+  .stat .num{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15;margin:2px 0}
+  .stat .num small{font-size:13px;font-weight:600;color:var(--muted)}
+  .stat .sub{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .stat.total{border-top-color:var(--ink)}
+  .stat.total .num{color:var(--red)}
+  /* nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+  nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+  nav.toc a:active{background:var(--surface2)}
+  /* sections */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+  .sec-head h2{margin:0;font-size:24px}
+  .sec-head span{font-size:13px;color:var(--muted)}
+  /* rules */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.rules{grid-template-columns:1fr}}
+  .rule{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .rule b{display:block;font-size:16px;margin-bottom:4px}
+  .rule b i{font-style:normal;color:var(--red);margin-right:6px}
+  .rule p{margin:0;font-size:14.5px;color:var(--muted)}
+  .rule p strong{color:var(--ink)}
+  /* group cards */
+  .group{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 18px;margin-bottom:18px}
+  .group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .group-head h3{margin:0;font-size:22px}
+  .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--red-soft);color:var(--red)}
+  .badge.blue{background:var(--blue-soft);color:var(--blue)}
+  .badge.amber{background:var(--amber-soft);color:var(--amber)}
+  .badge.green{background:var(--green-soft);color:var(--green)}
+  .debtline{margin:8px 0 0;font-size:15px}
+  .debtline .big{font-size:24px;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+  .debtline .dim{color:var(--muted);font-size:13.5px}
+  /* chain diagram */
+  .chain{margin:16px 0 6px;display:flex;flex-direction:column;gap:0}
+  .node{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+  .node.top{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .node.top .pct{color:var(--bg);opacity:.85}
+  .node.listed{border-color:var(--blue);background:var(--blue-soft)}
+  .node .who{font-weight:800;font-size:15px}
+  .node .pct{font-size:13px;color:var(--muted);font-weight:600}
+  .node .note{font-size:13px;color:var(--muted);width:100%}
+  .node.top .note{color:var(--bg);opacity:.75}
+  .arrow{display:flex;align-items:center;gap:8px;padding:3px 0 3px 22px;font-size:12.5px;color:var(--muted)}
+  .arrow::before{content:"↓";font-weight:900;color:var(--red);font-size:15px}
+  .branch{margin:6px 0 0 22px;padding:10px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:14px}
+  .branch b{color:var(--amber)}
+  @media (prefers-color-scheme: dark){.branch b{color:var(--amber)}}
+  /* facts */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:12px}
+  @media(max-width:700px){.facts{grid-template-columns:1fr}}
+  .facts div{padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
+  .facts div b{display:block;font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+  .facts div b::before{content:"▪ ";color:var(--red)}
+  details{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:8px 0;min-height:36px;display:flex;align-items:center}
+  details ul{margin:4px 0 10px;padding-left:20px;font-size:14px;color:var(--muted)}
+  details li{margin:5px 0}
+  details li strong{color:var(--ink)}
+  /* verdict */
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.verdict{grid-template-columns:1fr}}
+  .vcard{border-radius:8px;padding:18px;border:1px solid var(--line);background:var(--surface)}
+  .vcard.design{border-top:4px solid var(--blue)}
+  .vcard.graft{border-top:4px solid var(--red)}
+  .vcard h3{margin:0 0 8px;font-size:18px}
+  .vcard p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
+  .vcard p strong{color:var(--ink)}
+  .punch{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:8px;padding:18px 20px;font-size:17px;font-weight:700;line-height:1.6}
+  /* counter */
+  .counter{background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:20px 22px}
+  .counter h3{margin:0 0 6px;font-size:20px;color:var(--green)}
+  .counter p{font-size:14.5px;margin:6px 0}
+  .counter .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:700px){.counter .grid{grid-template-columns:1fr}}
+  .counter .grid div{background:var(--surface);border-radius:8px;padding:12px 14px;font-size:14px}
+  .counter .grid b{display:block;margin-bottom:2px}
+  /* table -> cards */
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--surface2);font-size:13px}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+  @media(max-width:640px){
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-bottom:2px solid var(--line);padding:8px 0}
+    td{border-bottom:none;padding:5px 13px}
+    td:first-child{font-weight:800;font-size:15px}
+  }
+  .missing{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:16px 20px;font-size:14.5px}
+  .missing li{margin:6px 0}
+  footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  footer p{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">吃瓜空间 · 专题档案 №009 配套全图</div>
+  <h1>名山景区债务链全图</h1>
+  <p class="lede">五家名山文旅集团，同一个结构：<strong>管委会是真老板，集团母公司是融资壳，赚钱的资产在链条之外，窟窿靠重组腾挪、从不靠经营现金流填。</strong>这一页把五条链的股权、债务落点、项目公司和关键人物全部展开，数字逐项标了口径与时点。</p>
+  <div class="meta">
+    <span>整理日期：2026-12-31</span>
+    <span>来源：债券募集说明书 · 信用评级报告 · 上市公司公告与年报 · 法院与新华社通报</span>
+    <span>查不到的单列在文末，不推算</span>
+  </div>
+</header>
+
+<div class="stats" aria-label="五家债务总览">
+  <div class="stat"><div class="name">牛首山文旅</div><div class="num">261.26<small> 亿</small></div><div class="sub">有息负债 · 2026年6月末<br>五家最大，一年内到期 94.05 亿</div></div>
+  <div class="stat"><div class="name">华山旅游</div><div class="num">80.78<small> 亿</small></div><div class="sub">有息债务 · 2026年9月末<br>账上现金仅 4.49 亿</div></div>
+  <div class="stat"><div class="name">黄山旅游集团</div><div class="num">≈62<small> 亿</small></div><div class="sub">总债务 · 惠誉2025年末口径<br>约七成压在母公司层</div></div>
+  <div class="stat"><div class="name">峨乐旅集团</div><div class="num">37.01<small> 亿</small></div><div class="sub">总有息债务 · 2026年6月末<br>母公司资产负债率曾达 92.21%</div></div>
+  <div class="stat total"><div class="name">四家合计</div><div class="num">≈441<small> 亿</small></div><div class="sub">另有张家界大庸古城已司法重整<br>重整投资款 15.86 亿</div></div>
+</div>
+
+<nav class="toc" aria-label="本页目录">
+  <a href="#rules">总规律</a>
+  <a href="#niushou">牛首山</a>
+  <a href="#huashan">华山</a>
+  <a href="#huangshan">黄山</a>
+  <a href="#ele">峨乐旅</a>
+  <a href="#zhangjiajie">张家界</a>
+  <a href="#verdict">贪污还是设计</a>
+  <a href="#nantou">反例：南头古城</a>
+  <a href="#compare">五家对照</a>
+</nav>
+
+<section id="rules">
+  <div class="sec-head"><h2>总规律：五家共用一个模子</h2><span>先看面，再逐家看链</span></div>
+  <div class="rules">
+    <div class="rule"><b><i>01</i>债在母公司，本部没收入</b><p>黄山集团母公司一年营收 <strong>0.08 亿</strong>、背 <strong>51.96 亿</strong>总债务；峨乐旅母公司营收 <strong>0.02 亿</strong>、资产负债率 <strong>92.21%</strong>。母公司就是融资壳，靠子公司分红和借新还旧续命。</p></div>
+    <div class="rule"><b><i>02</i>赚钱的资产在链条之外</b><p>华山两条索道分属陕西旅游与三特索道；张家界最赚钱的天门山是民营的；武陵源门票在经投集团另一家子公司手里。上市公司体内反而干净，脏的是非上市的集团层。</p></div>
+    <div class="rule"><b><i>03</i>管委会才是真老板</b><p>黄山由风景区管委会行使 100% 股东权利（主任由市长兼任）；华山门票由管委会收取、走收支两条线；峨乐旅是管委会先整合、企业随后更名。</p></div>
+    <div class="rule"><b><i>04</i>解法永远是重组，不是还钱</b><p>2025–2026 五家都在腾挪：无偿划转、省属平台增资、司法重整、股权挂牌。没有一家靠经营现金流偿债——门票按《风景名胜区条例》收支两条线，本就不归公司。</p></div>
+  </div>
+</section>
+
+<section id="chains">
+  <div class="sec-head"><h2>五条链逐条展开</h2><span>自上而下：实控人 → 平台 → 集团 → 上市公司／项目</span></div>
+
+  <!-- 牛首山 -->
+  <article class="group" id="niushou">
+    <div class="group-head"><h3>一、牛首山文旅集团 · 南京</h3><span class="badge">债务最大</span><span class="badge amber">原董事长已被执行死刑</span></div>
+    <p class="debtline">有息负债 <span class="big">261.26 亿元</span> <span class="dim">（2026年6月末，债券募集说明书；总负债 263.32 亿，一年内到期有息债务 94.05 亿，货币资金仅 10.54 亿）</span></p>
+    <div class="chain">
+      <div class="node top"><span class="who">江宁经开区国资办</span><span class="pct">实际控制人 · 隶属江宁经济技术开发区管委会体系</span></div>
+      <div class="arrow">相对控股 33.65%，其余七家股东全是江宁区属国资平台拼盘</div>
+      <div class="node"><span class="who">南京牛首山文化旅游集团有限公司</span><span class="pct">注册资本 29.39 亿 · 2012年成立</span><span class="note">没有单一控股母公司：滨江投资 32.33%、江宁商贸集团 10.21%、江宁国资经营集团 6.81%、江宁区国资办 5.10%、江宁城建集团 5.10%、汤山建投 3.40%、江宁经开集团 3.40%——八家区属国资凑出来的一个集团。</span></div>
+      <div class="arrow">全资子公司承担景区运营与开发建设</div>
+      <div class="node"><span class="who">南京天阙文化发展有限公司 等</span><span class="pct">全资</span><span class="note">牛首山文化旅游区日常运营主体；集团旗下无任何上市公司。</span></div>
+    </div>
+    <div class="branch"><b>链条外 · 金陵小城：</b>项目公司南京金陵邑文旅，牛首山仅持 <b>30%</b>（政府出资代表，不并表），南京城投 34.75%、中建八局 30%。项目总投资 50.44 亿，金陵邑 2024 年营收只有 <b>2.78 万元</b>；2025 年 9 月城投与中建八局已把合计六成多股权挂牌转让。景区实际运营方却是牛首山的全资子公司——出资、并表、运营三张皮。</div>
+    <div class="facts">
+      <div><b>钱花在哪</b>佛顶宫核心区一期：原计划总投资 82.10 亿，截至 2025 年 3 月末累计已投 <strong>144 亿</strong>，由集团本部直接建。</div>
+      <div><b>债务结构</b>五家里最不透明：债券类工具只占约三成，大头是银行借款（约 77 亿）与募集说明书明示「占比较高」的非标融资和融资租赁。</div>
+      <div><b>2026 年融资信号</b>10 月中票发行遭西南证券撤标 2,000 万；12 月 28 日宣布取消第三期中期票据发行；另有 12 亿私募可续期公司债获上交所受理——借新还旧的盖子开始盖不住。</div>
+      <div><b>关键人物</b>现任董事长项宗羽（2023 年 9 月上任）。原董事长 <strong>杨有林</strong> 2016 年 6 月到任、正值佛顶宫大建设期，2026 年 12 月 9 日经最高法核准执行死刑：1993–2023 年受贿等共 <strong>22.14 亿余元</strong>，犯受贿、贪污、行贿、挪用公款、滥用职权、洗钱六罪。</div>
+    </div>
+    <details><summary>展开细节与来源</summary>
+      <ul>
+        <li>股东结构为 2023 年债券募集说明书签署日口径；2026 年报道仍称经开区国资办持股 33.65% 为控股股东，最新结构是否有变动<strong>未查到</strong>。</li>
+        <li>有息负债另有 257.61 亿一说（东方财富引同一募集说明书，占有息负债口径差异），两数并存。</li>
+        <li>2023 年中债资信口径：全部债务 236.49 亿、短期债务占比 47.50%、资产负债率 79.16%。</li>
+        <li>杨有林案来源：新华社、最高人民法院通报，2026-12-09；一审死刑 2026-07-06（常州中院），江苏高院 2026-09-24 驳回上诉。</li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- 华山 -->
+  <article class="group" id="huashan">
+    <div class="group-head"><h3>二、华山旅游集团 · 陕西渭南</h3><span class="badge">省属平台已进场输血</span></div>
+    <p class="debtline">有息债务 <span class="big">80.78 亿元</span> <span class="dim">（2026年9月末；总负债 88.58 亿，总资产 133.53 亿，资产负债率 66.34%，账面货币资金 4.49 亿，短期刚性债务约 19.67 亿）</span></p>
+    <div class="chain">
+      <div class="node top"><span class="who">渭南市国资委</span><span class="pct">最终实际控制人</span></div>
+      <div class="arrow">100%</div>
+      <div class="node"><span class="who">渭南市国有资本控股（集团）有限公司</span><span class="pct">渭南国控</span></div>
+      <div class="arrow">约 93.46%（2021 年无偿划转口径，另一股东为国开发展基金 6.54%）</div>
+      <div class="node"><span class="who">渭南市城市投资集团有限公司</span><span class="pct">渭南城投</span></div>
+      <div class="arrow">90%（2026 年 2 月前为 100%）</div>
+      <div class="node"><span class="who">陕西华山旅游集团有限公司</span><span class="pct">注册资本 3 亿 · 合并子公司 47 家</span><span class="note">旁支：陕西省属平台长安汇通集团 2026 年 2 月增资入股 10%；2026 年前三季度「吸收投资收到的现金」14.78 亿——省一级开始输血。</span></div>
+    </div>
+    <div class="branch"><b>链条外 · 两条索道都不归它：</b>西峰索道运营主体太华索道，上市公司<b>陕西旅游（603402）持股 51%</b>，华山旅游仅持 30%、只拿投资收益不并表；北峰索道由上市公司<b>三特索道（002159）</b>运营。华山门票由景区管委会收取，渭南市财政按年度门票收入的 <b>75%</b> 拨付给集团。</div>
+    <div class="facts">
+      <div><b>钱花在哪</b>四个山下项目合计预计总投资 <strong>70.35 亿</strong>、已投 34.03 亿：潼关古城 40.03 亿、蒲城槐院里街区 15.46 亿、华山医疗养生中心 9.96 亿、华山休闲旅游养生苑 4.90 亿。</div>
+      <div><b>潼关古城项目公司</b>潼关县天翼旅游文化有限责任公司，华山旅游下属子公司 2018 年前后收购其 70% 股权；项目已投约 15.62 亿（2025 年 3 月末）。</div>
+      <div><b>债务落点</b>主要沉淀在母公司层：2022 年一季度末母公司单体刚性债务 57.83 亿，占合并大头。2025–2026 年最新母／子拆分<strong>未查到</strong>。</div>
+      <div><b>关键人物</b>现任党委书记、董事长张霞（2021 年任总经理，后升任董事长）。前任高江宏、张泉。对三人均<strong>未查到</strong>公开纪检记录。</div>
+    </div>
+    <details><summary>展开细节与来源</summary>
+      <ul>
+        <li>股权划转：2021 年 12 月渭南市国资委依渭国资发〔2021〕121 号将华山旅游全部股权无偿划转渭南城投，实控人未变（中证鹏元跟踪评级报告）。</li>
+        <li>已披露的重要子公司仅智慧旅游商务科技一家（持股 80%，2023 年营收 2.31 亿）；其余 46 家子公司逐家持股<strong>未查到</strong>完整清单。</li>
+        <li>槐院里、医疗养生中心、养生苑三个项目的项目公司全称与持股比例<strong>未查到</strong>。</li>
+        <li>来源：中证鹏元评级报告（2024-10 等）、公司 2026 年三季报（时代财经／新浪财经转引，2026-12）。</li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- 黄山 -->
+  <article class="group" id="huangshan">
+    <div class="group-head"><h3>三、黄山旅游集团 · 安徽</h3><span class="badge blue">双头结构：登记股东 ≠ 实控人</span></div>
+    <p class="debtline">集团总债务 <span class="big">约 62 亿元</span> <span class="dim">（惠誉 2025 年末口径；其中约 70% 在母公司层、以债券为主；发行人口径有息债务 2026 年 6 月末 53.83 亿，合并口径 70.09 亿）</span></p>
+    <div class="chain">
+      <div class="node top"><span class="who">黄山风景区管理委员会</span><span class="pct">实际控制人 · 主任由黄山市市长兼任，行使 100% 股东权利</span></div>
+      <div class="arrow">登记控股股东为黄山市国资委（100%，国有独资）</div>
+      <div class="node"><span class="who">黄山旅游集团有限公司</span><span class="pct">注册资本 8.38 亿 · 全资及控股子公司 77 家</span><span class="note">母公司 2024 年 1–9 月营业总收入仅 0.08 亿，总债务却达 51.96 亿（2024 年 9 月末），资产负债率 71.32%——中诚信明示关注「母公司债务负担较重，对再融资较为依赖」。</span></div>
+      <div class="arrow">直接持股 40.66%（未过半，凭第一大股东地位并表）</div>
+      <div class="node listed"><span class="who">黄山旅游发展股份有限公司（600054）</span><span class="pct">上市公司 · 体内干净</span><span class="note">黄山风景区门票唯一运营主体，四条索道与景区内主要酒店均在上市公司体内；2026 年 9 月末总资产 61.58 亿、负债合计仅约 10 亿。</span></div>
+    </div>
+    <div class="facts">
+      <div><b>债的另一大来源：地产</b>全资子公司玉屏房地产：在建项目总投资 27.49 亿、尚需投资 10.41 亿，另有 26.60 万㎡土地待开发。另有黄山东海景区项目 7.90 亿、CBD 项目 6.00 亿、北海宾馆改造 3.02 亿。</div>
+      <div><b>融资工具</b>境内公司债＋超短融未偿 33 亿、境外 1 亿美元票据，为黄山市唯一有存续境外票据的国企；2020 年曾发 2.3 亿欧元境外债（票面 0.9%，安徽省国企首支公开发行境外欧元债）。</div>
+      <div><b>杠杆</b>惠誉按比例并表上市公司后：EBITDA 净杠杆率 2025 年 10.7 倍，预计 2026 年升至 11.4 倍；短期债务约 25 亿，披露现金约 24 亿，刚好对穿。</div>
+      <div><b>关键人物</b>2026 年 9 月换帅：章德辉辞任，<strong>江懋</strong>（原黄山信保董事长）任集团党委书记、董事长，方应艰任总裁；上市公司董事长由孙峻接任。历史人物胡学凡（前上市公司董事长、后任安徽省旅游局局长）2016 年以受贿 496 万余元获刑 12 年——真贪腐，但金额与债务量级无关。</div>
+    </div>
+    <details><summary>展开细节与来源</summary>
+      <ul>
+        <li>沿革：1999 年由黄山旅游发展总公司改制组建，经安徽省政府授权经营黄山风景区国有资产。</li>
+        <li>巡察整改进展（2026 年 10 月公开，二手来源）列示「工程招标不合规、物资和服务采购不规范」；下属浦溪天麓房产曾因配电工程规避招标被罚款 69,650 元。</li>
+        <li>现任章德辉（已离任）、江懋、方应艰、孙峻均<strong>未查到</strong>违纪违法公开记录；江懋上任后的工商法定代表人变更记录<strong>未查到</strong>。</li>
+        <li>来源：中诚信国际 2025 年度评级报告、惠誉评级（2026-05）、公司债券中期报告（2026-08）、上市公司公告（2026-09）。</li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- 峨乐旅 -->
+  <article class="group" id="ele">
+    <div class="group-head"><h3>四、峨乐旅集团 · 四川乐山</h3><span class="badge amber">重要纠正：不是两山合并，只是更名</span></div>
+    <p class="debtline">总有息债务 <span class="big">37.01 亿元</span> <span class="dim">（2026年6月末，大公国际；总负债 44.59 亿，资产负债率 62.80%）</span></p>
+    <div class="chain">
+      <div class="node top"><span class="who">乐山市国资委</span><span class="pct">实际控制人</span></div>
+      <div class="arrow">90.58%（另四川省财政厅 9.42%）</div>
+      <div class="node"><span class="who">乐山国有资产投资运营（集团）有限公司</span><span class="pct">乐山国投</span></div>
+      <div class="arrow">100%</div>
+      <div class="node"><span class="who">乐山产业投资（集团）有限公司</span><span class="pct">乐山产投 · 注册资本 20 亿 · 2025 年以三汇安培更名整合组建</span></div>
+      <div class="arrow">90%（2025 年经两轮无偿划转落位；四川省财政厅另直持 10%，系社保基金划转）</div>
+      <div class="node"><span class="who">四川省峨眉山乐山大佛旅游集团有限公司</span><span class="pct">注册资本 1 亿 · 合并子公司 13 家</span></div>
+      <div class="arrow">持股 32.59%（171,721,744 股）</div>
+      <div class="node listed"><span class="who">峨眉山旅游股份有限公司（峨眉山A，000888）</span><span class="pct">上市公司 · 自身负债约 8 亿级</span><span class="note">1997 年由峨眉山旅游总公司以大酒店、索道、游山票收费站资产发起设立；与管委会签 40 年游山票委托经营协议，门票净收入五五分成。</span></div>
+    </div>
+    <div class="branch"><b>纠正一则流传说法：</b>峨乐旅<strong>不是</strong>峨眉山与乐山大佛两边资产合并组建的。前身只有峨眉山一侧（1992 年峨眉山旅游总公司）；2008 年两个景区的<strong>管委会</strong>整合、2009 年集团随之更名，<strong>乐山大佛的经营性资产从未注入</strong>。乐山大佛景区现由另一家主体——乐山大佛旅游开发（集团）有限公司运营。短视频把 37 亿记在「乐山大佛」头上，实为峨眉山这一家的集团债；把「峨眉山 8 亿」与它并列，则是拿上市公司总负债与集团有息债务混口径，还是一家人。</div>
+    <div class="facts">
+      <div><b>母公司有多空</b>2022 年末母公司总债务 16.04 亿、占合并约 49%，母公司资产负债率 <strong>92.21%</strong>，营业总收入仅 0.02 亿，利润全靠子公司与乐山商行的投资收益，评级报告原话：主要依靠再融资实现债务接续。</div>
+      <div><b>具体的坑：演艺项目</b>子公司云上旅投运营《只有峨眉山》，经营未达预期：2023–2025 年集团资产减值 1.56 亿、0.74 亿、0.91 亿主要源于此；2025 年末股东方替它偿还工行借款 2.96 亿。</div>
+      <div><b>或有负债</b>2026 年 6 月末对外担保余额 11.36 亿、担保比率 43.02%，多为对本地国企担保，含对一笔 10 亿债券的差额补偿担保。</div>
+      <div><b>关键人物</b>现任党委书记、董事长许拉弟（2024 年上任，同时任上市公司董事长，另兼关联平台峨旅投集团董事长）。许拉弟及前任王东、马元祝均<strong>未查到</strong>违纪违法记录。</div>
+    </div>
+    <details><summary>展开细节与来源</summary>
+      <ul>
+        <li>易混淆的关联平台：峨眉山旅游投资开发（集团）有限公司（峨旅投集团，注册资本 16 亿）<strong>不是</strong>峨乐旅子公司，是关联方；峨乐旅曾为其 1.80 亿贷款担保，并经子公司拆出资金本金 5.49 亿（期限至 2039 年）。</li>
+        <li>存续债券仅一笔中票「21峨乐旅集MTN001」9.50 亿，已于 2026 年 8 月 31 日到期周期内全部转入一年内到期负债。</li>
+        <li>2026 年 6 月末母公司口径有息债务<strong>未查到</strong>（大公主动评级未披露拆分，最新母公司数据为中诚信 2023 年报告的 2022 年末数）。</li>
+        <li>来源：大公国际 2026 年度主动评级报告（2026-10-30）、峨眉山A《收购报告书》（2025-11-14）、中诚信国际 2023 年跟踪评级报告、历年年报。</li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- 张家界 -->
+  <article class="group" id="zhangjiajie">
+    <div class="group-head"><h3>五、张家界 · 上市公司已司法重整</h3><span class="badge">五家里唯一走完重整的</span><span class="badge blue">湖南广电系成第二大阵营</span></div>
+    <p class="debtline">大庸古城总投入 <span class="big">24.43 亿元</span> <span class="dim">（2024年末负债 16.97 亿、净资产 −3.02 亿；重整投资款 15.863 亿于 2025 年 12 月全部到账，2026 年 2 月重整执行完毕）</span></p>
+    <div class="chain">
+      <div class="node top"><span class="who">张家界市国资委</span><span class="pct">最终实际控制人</span></div>
+      <div class="arrow">90%（另湖南省国有投资经营有限公司 10%）＋ 产投公司 100%</div>
+      <div class="node"><span class="who">张家界市经济发展投资集团有限公司</span><span class="pct">经投集团 · 2025 年末合并资产 572.20 亿 · 一级子公司 8 家</span><span class="note">国资委全资的张家界产业投资（控股）有限公司自 2025 年 12 月起委托经投集团管理，三方构成一致行动人。</span></div>
+      <div class="arrow">重整后：经投直接 13.94% ＋ 武陵源产业公司 3.74% ＋ 产投公司 13.46% ＝ 一致行动人合计 31.14%</div>
+      <div class="node listed"><span class="who">张家界旅游集团股份有限公司（000430）</span><span class="pct">上市公司 · 控股股东与实控人重整后均未变更</span><span class="note">第二大阵营：湖南广电系（电广传媒＋芒果超媒＋芒果文旅投资＋达晨系基金，同受湖南省文资委控制）合计 24.70%。武陵源核心景区门票由经投另一子公司武陵源产业公司经营——上市公司自己不掌握核心景区经营权。</span></div>
+      <div class="arrow">100% 全资（重整中出资人权益不作调整，一股没动）</div>
+      <div class="node"><span class="who">张家界大庸古城发展有限公司</span><span class="pct">注册资本 9.39 亿 · 2026 年 9 月末净资产仍为 −3.83 亿</span><span class="note">债靠上市公司的资本公积转增股票统筹清偿：普通债权每家 100 万以下现金全额清偿，超出部分按 20 元/股以股抵债。上市公司代偿后对大庸古城形成 9.16 亿债权，2026 年 12 月公告转作资本公积填窟窿。</span></div>
+    </div>
+    <div class="branch"><b>链条外 · 全市最赚钱的山不在国资手里：</b>天门山旅游股份是<b>天津宁发集团</b>控股的民营未上市企业（法人张同义），与上市公司、经投集团<strong>没有任何股权关系</strong>，2025 年已列入湖南省上市后备企业库。另注意别混：张家界天门旅游经济投资公司（天旅投）是永定区国资主体，与天门山旅游股份是两家。</div>
+    <div class="facts">
+      <div><b>重整怎么拼的</b>17 家投资人认购 3.66 亿转增股、15.863 亿：产业投资人第一组（广电系，3.96 元/股）2 亿股、第二组（产投公司等，3.96 元/股）1.25 亿股、财务投资人 9 家（7.30 元/股）0.41 亿股；另 0.39 亿股以股抵债。</div>
+      <div><b>运营权另置 20 年</b>新设张家界芒果文旅有限公司：电广传媒、芒果超媒、上市公司各出 6,000 万、各占 33.33%，2025 年 12 月签约拿下大庸古城运营权至 2045 年，资产所有权仍归大庸古城公司；提质改造投入由 1.8 亿拟追加至 2.8 亿（待股东批准）。项目 2026 年 7 月更名重新开园、取消大门票。</div>
+      <div><b>两个「芒果文旅」别搞混</b>重整投资人「湖南芒果文旅投资有限公司」是电广传媒全资子公司（持上市公司 1,500 万股）；「张家界芒果文旅」是重整后新设的三方合资运营公司。不是同一主体。</div>
+      <div><b>关键人物</b>张坚持：经投集团法人代表，同时任上市公司董事长。产投公司董事长陈代红；张芒文旅法定代表人周杨。重整后张坚持公开复盘称大庸古城当初「跟风」古城古镇热、对市场预判主观。</div>
+    </div>
+    <details><summary>展开细节与来源</summary>
+      <ul>
+        <li>重整进程：张家界中院 2025-11-03 裁定受理上市公司重整（大庸古城 2024 年 9 月已先行受理），2025-12-16 批准重整计划，2026-02-05/06 确认执行完毕；两家公司协调审理、统一引资、统一安排偿债资源。</li>
+        <li>有财产担保债权按「50% 现金＋50% 留债」清偿，留债 5 年、利率为五年期 LPR 下浮 50BP；职工与税款债权全额清偿。</li>
+        <li>后续整合：2026 年 7 月上市公司以约 3.55 亿现金收购湖南武陵源索道有限公司 51% 股权，产投公司间接持有其 49%。</li>
+        <li><strong>未查到</strong>：财务投资人 9 家各自认购股数；天津宁发集团持有天门山旅游股份的具体比例；经投集团 8 家一级子公司完整名单。</li>
+        <li>来源：《张旅集团及其子公司重整计划》（巨潮资讯，2025-12-17）、简式／详式权益变动报告书（2025-12-24/25）、联合资信经投集团 2026 年跟踪评级报告（2026-06-23）、上市公司公告（2026 年）。</li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section id="verdict">
+  <div class="sec-head"><h2>到底是被贪污，还是本来就这么设计？</h2><span>本档案的结论</span></div>
+  <div class="verdict">
+    <div class="vcard design"><h3>主因：设计——债是结构欠出来的</h3>
+      <p>门票按《风景名胜区条例》走<strong>收支两条线</strong>，从设计上就没打算归运营公司；地方要的也不是门票利润，而是名山信用撑起的<strong>融资能力</strong>：平台借钱投古城、康养、地产、安置房，服务于 GDP 与地价，自己永远赚不回来。</p>
+      <p>链条上每个人都「理性」：银行与债券买家赌隐性担保，官员任期三五年、政绩是当下的、到期是下一任的。<strong>没有硬预算约束，没有一个人需要为 20 年后的到期负责。</strong>亏损只是把政府花销挪出财政账本的副产品，平时靠借新还旧盖着，直到 2026 年机构开始撤标，盖子才掀开。</p>
+    </div>
+    <div class="vcard graft"><h3>第二层：贪污——寄生在设计的缝里</h3>
+      <p>量级先算清：五家债务四百多亿，建国以来受贿数额最大的杨有林案也只有 <strong>22.14 亿</strong>，放在牛首山一家的债面前不到 1%。钱的去向在报表里是明账——佛顶宫、金陵小城、大庸古城、潼关古城，<strong>你甚至能站到钱花掉的地方去拍照</strong>。</p>
+      <p>但贪腐真实存在且专挑这种结构下手：杨有林任内正是佛顶宫大建设期，预算 82 亿能涨到实投 144 亿，靠的就是没有硬约束；<strong>每一笔变更、每一次追加，都是寻租入口</strong>。设计留的缝有多大，贪腐空间就有多大，又反过来把成本推得更高。</p>
+    </div>
+  </div>
+  <div class="punch">一句话：债是设计出来的，贪是在设计的缝里长出来的。把账全算在贪污头上，等于放过了真正的机制——换一批清廉的人坐上去，这个结构照样欠出几百亿，只是工期可能不超支那么多。</div>
+</section>
+
+<section id="nantou">
+  <div class="sec-head"><h2>反例：南头古城为什么没有债雷</h2><span>同叫「古城」，财务结构完全相反</span></div>
+  <div class="counter">
+    <h3>它从头到尾不是融资平台项目</h3>
+    <p>南头古城（深圳南山）<strong>没有发过债、没有募集说明书、没有运营集团背着有息债务</strong>——查不到它的「负债额」，恰恰因为它没借过那种钱。总投入十亿级，只有大庸古城的四成左右。</p>
+    <div class="grid">
+      <div><b>钱怎么分</b>政府出公共的钱：南山区国资平台深汇通投入约 8 亿做文保修缮、基础设施与公共空间，明确不追求回报；企业出经营的钱：万科改造 284 栋民宅，底层商业、二层以上做长租公寓（泊寓）。产权不动，原住民与村集体保留产权，运营方拿 20 年统一经营权。</div>
+      <div><b>靠什么回血</b>不靠门票（免票），靠租金：泊寓月租 6,000–8,000 元，客群是旁边科技园白领，出租率约 95%；商业商户 280 多家，村民租金收入改造后涨 30%–50%，九成以上原住民留了下来。（运营数字来自城市更新行业案例报道，非审计披露——它无法定义务。）</div>
+      <div><b>差在哪三条</b>①真古城 vs 仿古城：南头是东晋以来的真遗址、活着的城中村，改造保留 80% 以上建筑本体；大庸是在空地上凭空造仿古商场。②需求是真的：南头嵌在深圳核心区，租房消费需求现成；大庸没有。③钱的性质：南头是「财政出底子＋企业出运营＋租金滚动」，没有利息时钟；大庸是平台借 24 亿一次砸下，利息从开工就计，客流四年没起来。</div>
+    </div>
+    <p style="margin-top:12px">唯一风险点不在项目、在运营方：万科自身在过债务关。但南头盘子小、现金流为正，真要易主运营权不难——与名山平台「债主是债券市场、窟窿几百亿」不是一个性质的问题。</p>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sec-head"><h2>五家对照表</h2></div>
+  <table>
+    <thead><tr><th>集团</th><th>实控人</th><th>债务（口径／时点）</th><th>债务落点</th><th>链条外的赚钱资产</th><th>处置方式（2025–26）</th></tr></thead>
+    <tbody>
+      <tr><td>牛首山文旅</td><td>江宁经开区国资办</td><td class="num">261.26 亿（有息，2026-06）</td><td>集团本部直建；母／子拆分未披露</td><td>无上市公司；金陵小城运营在手、出资不并表</td><td>发债受阻，靠可续期债续命</td></tr>
+      <tr><td>华山旅游</td><td>渭南市国资委</td><td class="num">80.78 亿（有息，2026-09）</td><td>母公司层为主</td><td>西峰索道（陕西旅游 51%）、北峰索道（三特索道）</td><td>省属长安汇通增资 10% 输血</td></tr>
+      <tr><td>黄山旅游集团</td><td>黄山风景区管委会</td><td class="num">≈62 亿（总债务，2025 年末）</td><td>约 70% 在母公司层</td><td>门票与索道在上市公司体内（例外）；窟窿在地产子公司</td><td>换帅＋巡察整改</td></tr>
+      <tr><td>峨乐旅集团</td><td>乐山市国资委</td><td class="num">37.01 亿（有息，2026-06）</td><td>母公司约占一半，余在云上旅投、旅业</td><td>乐山大佛景区由另一主体运营</td><td>两轮无偿划转，链条上移两级</td></tr>
+      <tr><td>张家界（经投系）</td><td>张家界市国资委</td><td class="num">大庸古城负债 16.97 亿（2024 年末）</td><td>项目公司，后由上市公司统筹代偿</td><td>天门山（民营宁发）、武陵源门票（经投另一子公司）</td><td>司法重整：转增股票＋17 家投资人 15.86 亿</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="sec-head"><h2>未查到事项（如实标注）</h2></div>
+  <div class="missing">
+    <ul style="margin:0;padding-left:20px">
+      <li>华山旅游 2025–2026 年母／子债务拆分、债券品种存量明细，及除智慧旅游公司外其余 46 家子公司逐家持股。</li>
+      <li>牛首山集团母／子债务拆分；2026 年最新股东结构是否有变动；金陵邑挂牌逾 60% 股权的最终成交结果与剩余约 5.25% 股权持有人。</li>
+      <li>黄山旅游集团新任董事长江懋的工商法定代表人变更记录（集团中报时点法人仍为章德辉）。</li>
+      <li>峨乐旅集团 2026 年 6 月末母公司口径有息债务；乐山大佛一侧资产在 2009 年前后注入峨乐旅的任何记录（多方口径均为管委会整合＋更名，无注入记载）。</li>
+      <li>张家界财务投资人 9 家各自认购股数；天津宁发集团持有天门山旅游股份的具体比例；经投集团 8 家一级子公司完整名单。</li>
+    </ul>
+    <p style="margin:10px 0 0;color:var(--muted)">这几处要再深挖，需要付费工商数据库逐户调档。</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>口径说明：</strong>各家数字来自不同披露文件的不同口径（有息债务／总债务／总负债不可直接相加比较），页面已逐项标注口径与时点；「四家合计 ≈441 亿」仅为量级示意。短视频流传的六个数字经核查：华山、牛首山、峨乐旅集团口径属实，黄山为集团口径量级无误，「乐山大佛 37 亿」实为峨乐旅集团债、「峨眉山 8 亿」为上市公司总负债（同一家、两口径），「张家界 27 亿」未找到确切出处，疑为大庸古城总投资 24.43 亿记串。</p>
+  <p>本页为吃瓜空间 №009《名山景区债务链》的配套全图，内容基于 2026-12-31 的公开资料整理，后续进展以各公司最新披露为准。</p>
+</footer>
+
+</div>
+</body>
+</html>
